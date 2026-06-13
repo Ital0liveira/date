@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Convite de Date 💕</title>
+  <style>
+    /* ===== Paleta quente (tons creme e caramelo) ===== */
+    :root {
+      --cream: #FFF8F0;
+      --latte: #E8D5C4;
+      --caramel: #C4A484;
+      --mocha: #6F4E37;
+      --espresso: #4E342E;
+      --foam: #FFFBF7;
+      --accent: #8B6914;
+      --accent-warm: #A67B5B;
+      --accent-light: #D4A574;
+      --text: #3E2723;
+      --text-soft: #5D4037;
+      --shadow: rgba(78, 52, 46, 0.15);
+    }
+
+    /* ===== Reset e base ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: linear-gradient(160deg, var(--cream) 0%, var(--latte) 45%, #D7BFA6 100%);
+      min-height: 100vh;
+      min-height: 100dvh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding:
+        max(16px, env(safe-area-inset-top))
+        max(16px, env(safe-area-inset-right))
+        max(16px, env(safe-area-inset-bottom))
+        max(16px, env(safe-area-inset-left));
+      color: var(--text);
+      overflow-x: hidden;
+    }
+
+    /* ===== Container principal ===== */
+    .app-container {
+      width: 100%;
+      max-width: min(520px, 100%);
+      background: rgba(255, 251, 247, 0.95);
+      border-radius: clamp(16px, 3vw, 24px);
+      box-shadow: 0 8px 32px var(--shadow);
+      padding: clamp(20px, 4vw, 40px);
+      position: relative;
+      overflow: visible;
+    }
+
+    /* ===== Telas ===== */
+    .screen {
+      text-align: center;
+      animation: fadeIn 0.4s ease;
+      position: relative;
+      min-height: 200px;
+    }
+
+    .screen.hidden {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .screen-title {
+      font-size: clamp(1.25rem, 4vw, 1.6rem);
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: clamp(12px, 3vw, 20px);
+      color: var(--espresso);
+    }
+
+    /* ===== Mídia das telas (GIF/imagem abaixo do título) ===== */
+    .screen-media {
+      position: relative;
+      width: min(100%, 300px);
+      margin: 0 auto clamp(16px, 3vw, 24px);
+      padding: 5px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, var(--accent-light), var(--mocha));
+      box-shadow:
+        0 8px 24px rgba(78, 52, 46, 0.2),
+        inset 0 0 0 2px rgba(255, 251, 247, 0.6);
+    }
+
+    .screen-gif {
+      width: 100%;
+      height: auto;
+      max-height: clamp(140px, 30vh, 260px);
+      object-fit: contain;
+      border-radius: 16px;
+      display: block;
+      background: var(--latte);
+    }
+
+    .screen-content {
+      width: 100%;
+    }
+
+    /* ===== Tela 1 ===== */
+    #screen-1 {
+      min-height: clamp(320px, 55vh, 420px);
+    }
+
+    #screen-1 .screen-title {
+      color: var(--mocha);
+    }
+
+    /* ===== Botões gerais ===== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 44px;
+      min-width: 44px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    .btn:hover {
+      transform: scale(1.05);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-sim {
+      background: linear-gradient(135deg, var(--mocha), var(--accent-warm));
+      color: var(--foam);
+      box-shadow: 0 4px 16px rgba(78, 52, 46, 0.25);
+    }
+
+    .btn-sim:hover {
+      box-shadow: 0 6px 20px rgba(78, 52, 46, 0.35);
+    }
+
+    .btn-nao {
+      background: var(--foam);
+      color: var(--mocha);
+      border: 2px solid var(--caramel);
+      box-shadow: 0 2px 8px var(--shadow);
+    }
+
+    .btn-nao:hover {
+      background: var(--cream);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--mocha), var(--accent-warm));
+      color: var(--foam);
+      box-shadow: 0 4px 16px rgba(78, 52, 46, 0.25);
+      margin-top: 8px;
+    }
+
+    .btn-secondary {
+      background: var(--foam);
+      color: var(--mocha);
+      border: 2px solid var(--caramel);
+    }
+
+    /* ===== Tela 1 — botões e zona de fuga ===== */
+    .buttons-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(12px, 3vw, 20px);
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .flee-zone {
+      position: relative;
+      flex: 1 1 200px;
+      min-width: min(100%, 200px);
+      min-height: clamp(160px, 28vh, 200px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .flee-zone.is-fleeing {
+      min-height: clamp(200px, 32vh, 260px);
+    }
+
+    #btn-sim {
+      flex-shrink: 0;
+      z-index: 5;
+    }
+
+    #btn-nao {
+      position: relative;
+      z-index: 10;
+      transition: top 0.15s ease, left 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    #btn-nao.fleeing {
+      position: absolute;
+      margin: 0;
+    }
+
+    #btn-nao.fleeing:hover,
+    #btn-nao.fleeing:active {
+      transform: none;
+    }
+
+    /* ===== Tela 2 — inputs ===== */
+    .form-group {
+      margin-bottom: 20px;
+      text-align: left;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: var(--mocha);
+    }
+
+    .form-group input {
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 16px;
+      border: 2px solid var(--latte);
+      border-radius: 12px;
+      font-size: 1rem;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--foam);
+      accent-color: var(--mocha);
+      transition: border-color 0.2s ease;
+    }
+
+    .form-group input:focus {
+      outline: none;
+      border-color: var(--accent-warm);
+    }
+
+    .form-group input.invalid {
+      border-color: #ef5350;
+      animation: shake 0.4s ease;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25%       { transform: translateX(-6px); }
+      75%       { transform: translateX(6px); }
+    }
+
+    .error-msg {
+      color: #ef5350;
+      font-size: 0.85rem;
+      margin-top: 12px;
+      min-height: 1.2em;
+    }
+
+    /* ===== Tela 4 — opções radio estilizadas ===== */
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .option-btn {
+      padding: clamp(12px, 2.5vw, 14px) clamp(10px, 2vw, 12px);
+      min-height: 44px;
+      border: 2px solid var(--latte);
+      border-radius: 16px;
+      background: var(--foam);
+      color: var(--text);
+      font-size: clamp(0.78rem, 2.2vw, 0.85rem);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      font-family: inherit;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .option-btn:hover {
+      border-color: var(--caramel);
+      background: var(--cream);
+      transform: scale(1.03);
+    }
+
+    .option-btn.selected {
+      border-color: var(--mocha);
+      background: linear-gradient(135deg, var(--latte), var(--caramel));
+      color: var(--espresso);
+      box-shadow: 0 4px 12px var(--shadow);
+    }
+
+    /* ===== Tela 5 — resumo ===== */
+    .resumo-card {
+      background: linear-gradient(135deg, var(--cream), var(--latte));
+      border-radius: 16px;
+      padding: 24px;
+      text-align: left;
+      border: 2px solid var(--caramel);
+    }
+
+    .resumo-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 0;
+      font-size: clamp(0.9rem, 2.5vw, 1rem);
+      border-bottom: 1px solid rgba(196, 164, 132, 0.4);
+      word-break: break-word;
+    }
+
+    .resumo-item:last-child {
+      border-bottom: none;
+    }
+
+    .resumo-icon {
+      font-size: 1.4rem;
+      flex-shrink: 0;
+    }
+
+    .resumo-label {
+      font-weight: 600;
+      color: var(--mocha);
+    }
+
+    .resumo-value {
+      color: var(--text);
+    }
+
+    /* ===== Tablet (481px – 768px) ===== */
+    @media (min-width: 481px) and (max-width: 768px) {
+      .app-container {
+        max-width: min(600px, 92vw);
+        padding: clamp(28px, 5vw, 36px);
+      }
+
+      #screen-1 {
+        min-height: clamp(360px, 50vh, 440px);
+      }
+
+      .flee-zone {
+        min-height: clamp(180px, 26vh, 220px);
+      }
+
+      .flee-zone.is-fleeing {
+        min-height: clamp(220px, 30vh, 280px);
+      }
+
+      .options-grid {
+        gap: 14px;
+      }
+    }
+
+    /* ===== Mobile (até 480px) ===== */
+    @media (max-width: 480px) {
+      body {
+        align-items: flex-start;
+        padding-top: max(12px, env(safe-area-inset-top));
+      }
+
+      .app-container {
+        margin: auto 0;
+      }
+
+      #screen-1 {
+        min-height: auto;
+      }
+
+      #screen-1 .screen-title {
+        margin-bottom: 16px;
+        padding: 0 4px;
+      }
+
+      .screen-media {
+        max-width: min(100%, 260px);
+      }
+
+      .screen-gif {
+        max-height: clamp(120px, 28vh, 200px);
+      }
+
+      .buttons-wrap {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+      }
+
+      #btn-sim {
+        width: 100%;
+        max-width: 280px;
+        margin: 0 auto;
+      }
+
+      .flee-zone {
+        width: 100%;
+        min-height: clamp(200px, 34vh, 280px);
+      }
+
+      .flee-zone.is-fleeing {
+        min-height: clamp(220px, 38vh, 300px);
+      }
+
+      .options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        width: 100%;
+        max-width: 280px;
+      }
+
+      .resumo-card {
+        padding: clamp(16px, 4vw, 24px);
+      }
+    }
+
+    /* ===== Telas muito baixas (landscape mobile) ===== */
+    @media (max-height: 500px) and (orientation: landscape) {
+      body {
+        align-items: flex-start;
+      }
+
+      #screen-1 {
+        min-height: auto;
+      }
+
+      .screen-media {
+        max-width: min(100%, 200px);
+      }
+
+      .screen-gif {
+        max-height: clamp(90px, 22vh, 140px);
+      }
+
+      #screen-1 .screen-title {
+        margin-bottom: 12px;
+        font-size: 1.1rem;
+      }
+
+      .flee-zone {
+        min-height: clamp(120px, 40vh, 160px);
+      }
+
+      .flee-zone.is-fleeing {
+        min-height: clamp(140px, 45vh, 180px);
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="app-container">
+
+    <!-- TELA 1: Convite Principal -->
+    <section id="screen-1" class="screen">
+      <h1 class="screen-title">Você aceitaria ir a um date comigo?</h1>
+      <div class="screen-media">
+        <img src="Gifs/Tela%201.gif" alt="Convite especial" class="screen-gif">
+      </div>
+      <div class="screen-content">
+        <div class="buttons-wrap" id="buttons-wrap">
+          <button class="btn btn-sim" id="btn-sim">SIM</button>
+          <div class="flee-zone" id="flee-zone">
+            <button class="btn btn-nao" id="btn-nao">NÃO</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELA 2: Agendamento -->
+    <section id="screen-2" class="screen hidden">
+      <h1 class="screen-title">Quando você está disponível?</h1>
+      <div class="screen-media">
+        <img src="Gifs/tela%202.gif" alt="Agendamento" class="screen-gif">
+      </div>
+      <div class="screen-content">
+        <div class="form-group">
+          <label for="date-picker">Data</label>
+          <input type="date" id="date-picker">
+        </div>
+        <div class="form-group">
+          <label for="time-picker">Horário</label>
+          <input type="time" id="time-picker">
+        </div>
+        <p class="error-msg" id="error-tela2"></p>
+        <button class="btn btn-primary" id="btn-escolher-data">ESCOLHER DATA</button>
+      </div>
+    </section>
+
+    <!-- TELA 3: Erro -->
+    <section id="screen-3" class="screen hidden">
+      <h1 class="screen-title">Você errou o botão, volte para o início, amor!</h1>
+      <div class="screen-media">
+        <img src="Gifs/tela%203.jpg" alt="Ops, errou!" class="screen-gif">
+      </div>
+      <div class="screen-content">
+        <button class="btn btn-secondary" id="btn-voltar">VOLTAR</button>
+      </div>
+    </section>
+
+    <!-- TELA 4: Escolha do Date -->
+    <section id="screen-4" class="screen hidden">
+      <h1 class="screen-title">O que está afim de fazer?</h1>
+      <div class="screen-media">
+        <img src="Gifs/tela%204.gif" alt="Escolha o date" class="screen-gif">
+      </div>
+      <div class="screen-content">
+        <div class="options-grid" id="options-grid">
+          <button class="option-btn" data-value="JOGO DO GATINHO">JOGO DO GATINHO</button>
+          <button class="option-btn" data-value="CAFÉ">CAFÉ</button>
+          <button class="option-btn" data-value="BRAW STARS">BRAW STARS</button>
+          <button class="option-btn" data-value="DATE DE ESTUDO">DATE DE ESTUDO</button>
+          <button class="option-btn" data-value="CHOPP DE VINHO">CHOPP DE VINHO</button>
+          <button class="option-btn" data-value="VINHOS">VINHOS</button>
+        </div>
+        <p class="error-msg" id="error-tela4"></p>
+        <button class="btn btn-primary" id="btn-confirmar">ESCOLHA UM!</button>
+      </div>
+    </section>
+
+    <!-- TELA 5: Resumo Final -->
+    <section id="screen-5" class="screen hidden">
+      <h1 class="screen-title">Então tá marcado, vida! Fica pronta que passo aí nesse horário! 🥰</h1>
+      <div class="screen-media">
+        <img src="Gifs/tela%205.gif" alt="Date confirmado" class="screen-gif">
+      </div>
+      <div class="screen-content">
+        <div class="resumo-card" id="resumo-dados"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // ===== Estado global =====
+    let fleeCount = 0;
+    let selectedDate = '';
+    let selectedTime = '';
+    let selectedActivity = '';
+
+    // ===== Navegação entre telas =====
+    function showScreen(screenId) {
+      document.querySelectorAll('.screen').forEach(function (screen) {
+        screen.classList.add('hidden');
+      });
+      var target = document.getElementById(screenId);
+      target.classList.remove('hidden');
+      // Reinicia animação de entrada
+      target.style.animation = 'none';
+      target.offsetHeight; // força reflow
+      target.style.animation = '';
+    }
+
+    // ===== Tela 1 — Lógica de fuga do botão NÃO =====
+    var btnNao = document.getElementById('btn-nao');
+    var fleeZone = document.getElementById('flee-zone');
+    var isTouchDevice = window.matchMedia('(hover: none) and (pointer: coarse)').matches;
+
+    function getFleePadding() {
+      return window.innerWidth <= 480 ? 6 : 8;
+    }
+
+    function clampFleePosition(left, top) {
+      var padding = getFleePadding();
+      var zoneWidth = fleeZone.clientWidth;
+      var zoneHeight = fleeZone.clientHeight;
+      var btnWidth = btnNao.offsetWidth;
+      var btnHeight = btnNao.offsetHeight;
+
+      var maxLeft = Math.max(zoneWidth - btnWidth - padding, padding);
+      var maxTop = Math.max(zoneHeight - btnHeight - padding, padding);
+
+      return {
+        left: Math.min(Math.max(left, padding), maxLeft),
+        top: Math.min(Math.max(top, padding), maxTop)
+      };
+    }
+
+    function moveFleeButton() {
+      fleeZone.classList.add('is-fleeing');
+      btnNao.classList.add('fleeing');
+
+      // Aguarda o layout atualizar após expandir a zona de fuga
+      requestAnimationFrame(function () {
+        var padding = getFleePadding();
+        var zoneWidth = fleeZone.clientWidth;
+        var zoneHeight = fleeZone.clientHeight;
+        var btnWidth = btnNao.offsetWidth;
+        var btnHeight = btnNao.offsetHeight;
+
+        var minPos = padding;
+        var maxLeft = Math.max(zoneWidth - btnWidth - padding, minPos);
+        var maxTop = Math.max(zoneHeight - btnHeight - padding, minPos);
+
+        var newLeft = minPos + Math.floor(Math.random() * (maxLeft - minPos + 1));
+        var newTop = minPos + Math.floor(Math.random() * (maxTop - minPos + 1));
+
+        var pos = clampFleePosition(newLeft, newTop);
+        btnNao.style.left = pos.left + 'px';
+        btnNao.style.top = pos.top + 'px';
+      });
+    }
+
+    function resetFleeButton() {
+      fleeCount = 0;
+      fleeZone.classList.remove('is-fleeing');
+      btnNao.classList.remove('fleeing');
+      btnNao.style.left = '';
+      btnNao.style.top = '';
+    }
+
+    function handleFlee(e) {
+      if (fleeCount >= 10) return;
+
+      // Evita disparo duplo em dispositivos touch (touch + mouse sintético)
+      if (e && e.pointerType === 'mouse' && isTouchDevice) return;
+
+      fleeCount++;
+      moveFleeButton();
+    }
+
+    // Desktop: mouse
+    btnNao.addEventListener('mouseenter', function (e) {
+      if (!isTouchDevice) handleFlee(e);
+    });
+
+    // Mobile/tablet: toque
+    btnNao.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' || e.pointerType === 'pen') {
+        if (fleeCount < 10) {
+          e.preventDefault();
+          handleFlee(e);
+        }
+      }
+    });
+
+    btnNao.addEventListener('click', function (e) {
+      if (fleeCount < 10) {
+        e.preventDefault();
+        return;
+      }
+      showScreen('screen-3');
+    });
+
+    // Recalcula posição ao girar ou redimensionar a tela
+    function onViewportChange() {
+      if (!btnNao.classList.contains('fleeing')) return;
+
+      var currentLeft = parseFloat(btnNao.style.left) || 0;
+      var currentTop = parseFloat(btnNao.style.top) || 0;
+      var pos = clampFleePosition(currentLeft, currentTop);
+      btnNao.style.left = pos.left + 'px';
+      btnNao.style.top = pos.top + 'px';
+    }
+
+    window.addEventListener('resize', onViewportChange);
+    window.addEventListener('orientationchange', function () {
+      setTimeout(onViewportChange, 150);
+    });
+
+    document.getElementById('btn-sim').addEventListener('click', function () {
+      showScreen('screen-2');
+    });
+
+    // ===== Tela 2 — Validação de data e horário =====
+    var datePicker = document.getElementById('date-picker');
+    var timePicker = document.getElementById('time-picker');
+    var errorTela2 = document.getElementById('error-tela2');
+
+    document.getElementById('btn-escolher-data').addEventListener('click', function () {
+      var dateVal = datePicker.value;
+      var timeVal = timePicker.value;
+      var hasError = false;
+
+      datePicker.classList.remove('invalid');
+      timePicker.classList.remove('invalid');
+      errorTela2.textContent = '';
+
+      if (!dateVal) {
+        datePicker.classList.add('invalid');
+        hasError = true;
+      }
+      if (!timeVal) {
+        timePicker.classList.add('invalid');
+        hasError = true;
+      }
+
+      if (hasError) {
+        errorTela2.textContent = 'Preencha a data e o horário para continuar!';
+        return;
+      }
+
+      var dateObj = new Date(dateVal + 'T00:00:00');
+      selectedDate = dateObj.toLocaleDateString('pt-BR', {
+        day: '2-digit',
+        month: 'long',
+        year: 'numeric'
+      });
+      selectedTime = timeVal;
+
+      showScreen('screen-4');
+    });
+
+    // ===== Tela 3 — Reset e voltar =====
+    document.getElementById('btn-voltar').addEventListener('click', function () {
+      resetFleeButton();
+      showScreen('screen-1');
+    });
+
+    // ===== Tela 4 — Opções radio estilizadas =====
+    var optionBtns = document.querySelectorAll('.option-btn');
+    var errorTela4 = document.getElementById('error-tela4');
+
+    optionBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        optionBtns.forEach(function (b) { b.classList.remove('selected'); });
+        btn.classList.add('selected');
+        selectedActivity = btn.dataset.value;
+        errorTela4.textContent = '';
+      });
+    });
+
+    document.getElementById('btn-confirmar').addEventListener('click', function () {
+      if (!selectedActivity) {
+        errorTela4.textContent = 'Escolha uma opção para continuar!';
+        return;
+      }
+      renderResumo();
+      showScreen('screen-5');
+    });
+
+    // ===== Tela 5 — Renderização do resumo =====
+    function renderResumo() {
+      var resumoEl = document.getElementById('resumo-dados');
+      resumoEl.innerHTML =
+        '<div class="resumo-item">' +
+          '<span class="resumo-icon">📅</span>' +
+          '<span><span class="resumo-label">Data: </span>' +
+          '<span class="resumo-value">' + selectedDate + '</span></span>' +
+        '</div>' +
+        '<div class="resumo-item">' +
+          '<span class="resumo-icon">🕐</span>' +
+          '<span><span class="resumo-label">Horário: </span>' +
+          '<span class="resumo-value">' + selectedTime + '</span></span>' +
+        '</div>' +
+        '<div class="resumo-item">' +
+          '<span class="resumo-icon">💕</span>' +
+          '<span><span class="resumo-label">Programação: </span>' +
+          '<span class="resumo-value">' + selectedActivity + '</span></span>' +
+        '</div>';
+    }
+  </script>
+
+</body>
+</html>
